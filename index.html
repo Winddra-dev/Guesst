@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guesst - Challenge Your Mind</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" id="logoClick">🎮 Guesst</div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#how-to-play" class="nav-link">How to Play</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="letter-background" id="letterBackground"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Guesst</h1>
+            <p class="hero-subtitle">Challenge your vocabulary & math skills!</p>
+            <button class="play-btn" id="playNowBtn">
+                <span>Play Now</span>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- How to Play Section -->
+    <section id="how-to-play" class="how-to-play">
+        <div class="container">
+            <h2 class="section-title">How to Play</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-icon">🌍</div>
+                    <h3>Choose Language</h3>
+                    <p>Select between English, Indonesian, Japanese, or unlock Math mode!</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">👥</div>
+                    <h3>Select Players</h3>
+                    <p>Play solo or with friends (1-4 players)</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">⚡</div>
+                    <h3>Pick Difficulty</h3>
+                    <p>Easy (15 attempts), Medium (5), Hard (3) | Math: Easy (15), Medium (15), Hard (15)</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">🎨</div>
+                    <h3>Customize Avatar</h3>
+                    <p>Choose colors and unique hats for your character</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Game Setup Screen -->
+    <div id="gameSetup" class="game-setup hidden">
+        <div class="setup-container">
+            <button class="back-btn" id="backToHome">← Back</button>
+            
+            <!-- Step 1: Language Selection -->
+            <div class="setup-step active" id="languageStep">
+                <h2 class="setup-title">Choose Your Language</h2>
+                <div class="language-grid">
+                    <button class="language-btn" data-lang="en">
+                        <span class="flag">🇬🇧</span>
+                        <span>English</span>
+                    </button>
+                    <button class="language-btn" data-lang="id">
+                        <span class="flag">🇮🇩</span>
+                        <span>Indonesian</span>
+                    </button>
+                    <button class="language-btn" data-lang="jp">
+                        <span class="flag">🇯🇵</span>
+                        <span>Japanese</span>
+                    </button>
+                    <button class="language-btn secret-mode" data-lang="math" id="mathModeBtn">
+                        <span class="flag">🔢</span>
+                        <span>Mathematics</span>
+                    </button>
+                </div>
+                <p class="secret-hint" id="secretHint">Psst... Try clicking the logo 3 times! 🤫</p>
+            </div>
+
+            <!-- Step 2: Player Count -->
+            <div class="setup-step" id="playerStep">
+                <h2 class="setup-title">How Many Players?</h2>
+                <div class="player-grid">
+                    <button class="player-btn" data-players="1">
+                        <span class="player-icon">👤</span>
+                        <span>1 Player</span>
+                    </button>
+                    <button class="player-btn" data-players="2">
+                        <span class="player-icon">👥</span>
+                        <span>2 Players</span>
+                    </button>
+                    <button class="player-btn" data-players="3">
+                        <span class="player-icon">👥👤</span>
+                        <span>3 Players</span>
+                    </button>
+                    <button class="player-btn" data-players="4">
+                        <span class="player-icon">👥👥</span>
+                        <span>4 Players</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 3: Difficulty -->
+            <div class="setup-step" id="difficultyStep">
+                <h2 class="setup-title">Choose Difficulty</h2>
+                <div class="difficulty-grid">
+                    <button class="difficulty-btn easy" data-difficulty="easy">
+                        <span class="diff-icon">😊</span>
+                        <h3>Easy</h3>
+                        <p id="easyDesc">Unlimited attempts</p>
+                    </button>
+                    <button class="difficulty-btn medium" data-difficulty="medium">
+                        <span class="diff-icon">😐</span>
+                        <h3>Medium</h3>
+                        <p id="mediumDesc">5 attempts</p>
+                    </button>
+                    <button class="difficulty-btn hard" data-difficulty="hard">
+                        <span class="diff-icon">😤</span>
+                        <h3>Hard</h3>
+                        <p id="hardDesc">3 attempts</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 4: Avatar Customization -->
+            <div class="setup-step" id="avatarStep">
+                <h2 class="setup-title">Customize Your Avatar</h2>
+                <div class="avatar-container">
+                    <div class="player-customization" id="playerCustomization">
+                        <!-- Generated by JS -->
+                    </div>
+                    <button class="start-game-btn" id="startGameBtn">Start Game!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" class="game-screen hidden">
+        <div class="game-container">
+            <div class="game-header">
+                <button class="exit-btn" id="exitGame">Exit</button>
+                <button class="end-game-btn" id="endGameBtn">End Game</button>
+                <div class="game-info">
+                    <div class="current-player" id="currentPlayerDisplay"></div>
+                    <div class="lives-display" id="livesDisplay"></div>
+                </div>
+            </div>
+
+            <div class="players-display" id="playersDisplay"></div>
+
+            <div class="word-display" id="wordDisplay"></div>
+
+            <div class="game-message" id="gameMessage"></div>
+
+            <div class="keyboard" id="keyboard"></div>
+        </div>
+    </div>
+
+    <!-- Result Modal -->
+    <div id="resultModal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="resultTitle"></h2>
+            <p id="resultMessage"></p>
+            <div class="result-word" id="resultWord"></div>
+            <div class="modal-buttons">
+                <button class="modal-btn next-round" id="nextRoundBtn">Next Round</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Modal -->
+    <div id="summaryModal" class="modal hidden">
+        <div class="modal-content summary-content">
+            <h2>🏆 Game Summary</h2>
+            <div class="summary-scores" id="summaryScores"></div>
+            <div class="modal-buttons">
+                <button class="modal-btn play-again" id="playAgainBtn">Play Again</button>
+                <button class="modal-btn home" id="homeBtn">Home</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <p>Have questions or feedback? We'd love to hear from you!</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <span>📧</span>
+                            <span>hello@wordguess.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <span>🌐</span>
+                            <span>www.wordguess.com</span>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea placeholder="Your Message" rows="4" required></textarea>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 Guesst. Dev develops</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
